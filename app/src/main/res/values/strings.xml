@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Daily Verse</string>
+    <string name="tagline">YouVersion\'s verse of the day, on your lock screen every morning.</string>
+    <string name="preview">Today\'s wallpaper</string>
+    <string name="preview_empty">Your wallpaper will show up here after the first update.</string>
+    <string name="update_now">Set today\'s verse now</string>
+    <string name="section_keys">Keys</string>
+    <string name="yv_key_hint">YouVersion app key (required)</string>
+    <string name="yv_link">Get a free key at platform.youversion.com</string>
+    <string name="unsplash_key_hint">Unsplash access key (for photos)</string>
+    <string name="unsplash_link">Free key at unsplash.com/developers. Without it you get painted mountain scenes.</string>
+    <string name="section_style">Look</string>
+    <string name="themes_hint">Photo themes, comma separated (one per day)</string>
+    <string name="also_home">Also use it as my home screen wallpaper</string>
+    <string name="section_reliability">Keep it running</string>
+    <string name="battery_explain">Samsung can put apps to sleep. Allow this one to run in the background so the verse changes every morning on its own.</string>
+    <string name="battery_button">Allow background updates</string>
+</resources>
