@@ -2,6 +2,8 @@
 
 Puts YouVersion's verse of the day on your lock screen every morning, over a calm nature photo.
 
+I made it for my own Galaxy S22 Ultra, but it should run on any phone with Android 8 or newer.
+
 ## What it does
 
 - Grabs today's verse from the official YouVersion Platform API
@@ -23,9 +25,11 @@ No Unsplash key? It still works. You get a painted misty mountain scene instead 
 Open the folder in Android Studio, let Gradle sync, plug in your phone with USB debugging on, hit Run.
 
 ### Option B: GitHub, no Android Studio needed
-1. Push this folder to a new GitHub repo
+1. Fork this repo
 2. GitHub Actions builds it automatically (see the Actions tab)
 3. When it finishes, download `DailyVerse-apk` from the run, unzip it, copy `app-release.apk` to your phone and install it. You'll need to allow installs from unknown sources.
+
+The newest APK also gets saved to the `apk` branch every time `main` builds, so you can grab it from there too.
 
 ## First run on the S22 Ultra
 
@@ -34,6 +38,18 @@ Open the folder in Android Studio, let Gradle sync, plug in your phone with USB 
 3. Tap "Set today's verse now"
 4. Tap "Allow background updates" and allow it. Samsung's battery saver will put the app to sleep otherwise and the verse won't change.
 5. If your lock screen doesn't change, go to Settings > Lock screen and make sure Dynamic Lock Screen / Wallpaper services is off. Those override wallpapers set by apps.
+
+## How it's built
+
+It's plain Kotlin with no outside networking library. API calls go through `HttpURLConnection` and the wallpaper gets drawn on an Android `Canvas` with the bundled fonts.
+
+WorkManager runs the hourly check, so it keeps going after a restart without the app being open.
+
+Your keys never leave the phone. They're saved in the app's own storage, and nothing secret is in this repo.
+
+When it uses an Unsplash photo it puts the photographer's credit on the wallpaper and pings Unsplash's download endpoint, which is what their API rules ask for.
+
+The release build is signed with the debug key so it installs straight away. That's fine for putting on your own phone, but it isn't set up for the Play Store.
 
 ## Files
 
